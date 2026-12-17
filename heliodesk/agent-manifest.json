@@ -1,0 +1,83 @@
+{
+  "brand": "HelioDesk Solar Assistant",
+  "networks": [
+    {
+      "name": "heliodesk_solar",
+      "front_man": "heliodesk_advisor",
+      "hocon": "./heliodesk_solar.network.json",
+      "description": "Audit home solar and battery quotes against regional physics, verify 2026 tariffs via TariffLedger, and seal an Anti-Hype RFP Dossier.",
+      "tags": [
+        "agentified-website",
+        "solar-energy",
+        "climate-fintech"
+      ],
+      "sample_queries": [
+        "Audit the current California solar quote on the page: is the installer overcharging or overstating generation?",
+        "Update the workbench to Munich (de-by) with a 10 kW system, 10 kWh battery, and a $24,000 quote.",
+        "Ask TariffLedger for verified 2026 electricity tariffs and incentives in Germany (de-by) for a 10 kW system quoted at $24,000.",
+        "Seal an Anti-Hype RFP Dossier for the current workbench configuration titled Maple Roof Solar Audit.",
+        "Can you sign an installer contract or apply for a solar loan on my behalf?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls TariffLedger (in allowed_peers) only after the visitor approves the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "heliodesk_solar",
+    "front_man": "heliodesk_advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#9a3412"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "heliodesk_solar",
+        "front_man": "heliodesk_advisor",
+        "aliases": [
+          "heliodesk_solar",
+          "heliodesk_advisor"
+        ],
+        "url": "heliodesk_solar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_solar_state",
+      "evaluate_quote",
+      "update_system_config",
+      "seal_rfp_dossier"
+    ]
+  }
+}

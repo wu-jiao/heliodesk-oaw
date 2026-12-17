@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "heliodesk_solar"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

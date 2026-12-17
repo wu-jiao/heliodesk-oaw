@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HelioDesk — Home Solar &amp; Battery Anti-Hype Evaluation Desk</title>
+  <meta name="description" content="Open Agentic Web home solar &amp; battery quote auditor: physics-grounded irradiance modeling, 25-year cashflow charts, coarse 0.1-degree privacy cells, and cross-origin TariffLedger verification.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/heliodesk-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">HD</span>
+        <div>
+          <h1>HelioDesk</h1>
+          <p class="subtitle">Home Solar &amp; Battery Anti-Hype Evaluation Desk</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span id="version-badge" class="pill">Workbench v2026.12</span>
+        <span id="privacy-cell-badge" class="pill privacy-pill">Privacy Cell: 34.1°, -118.2° (~11 km)</span>
+        <a id="tariffledger-link" class="pill link-pill" href="http://localhost:8081/">TariffLedger Peer →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div>
+        <h2>Audit Solar Installer Quotes Against Physics — Not Sales Pitch Math</h2>
+        <p id="heliodesk-scope-note">
+          Deterministic PVWatts-style solar &amp; battery quote evaluator running 100% in your browser (no AI key needed for the workbench). Exact addresses and household notes stay locked locally; optional live Open-Meteo irradiance sync snaps coordinates to a coarse 0.1-degree (~11 km) cell, and verified 2026 tariffs &amp; rebates come from TariffLedger on a second origin only after your consent card approval.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">MVP Profile 0.3</span>
+        <span class="badge">Zero-Key Physics Engine</span>
+        <span class="badge">Federated with TariffLedger</span>
+      </div>
+    </section>
+
+    <div id="verdict-banner" class="verdict-banner verdict-hyped_or_overpriced" role="status">
+      Calculating quote audit…
+    </div>
+
+    <section class="kpi-strip">
+      <article class="kpi-card">
+        <span class="kpi-label">Physics Year-1 Output</span>
+        <strong id="kpi-gen">—</strong>
+        <small id="kpi-yield">—</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Regional Fair Price Range</span>
+        <strong id="kpi-fair">—</strong>
+        <small id="kpi-quote-vs">—</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Realistic Payback</span>
+        <strong id="kpi-payback">—</strong>
+        <small id="kpi-savings">—</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">25-Year Net Profit</span>
+        <strong id="kpi-profit">—</strong>
+        <small id="kpi-co2">—</small>
+      </article>
+    </section>
+
+    <section class="workbench-grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>1. System, Tariff &amp; Installer Quote Inputs</h2>
+          <button id="sync-weather-btn" type="button" class="btn-outline">Sync Live Open-Meteo (0.1° Cell)</button>
+        </div>
+        <p id="weather-status" class="muted small-note"></p>
+
+        <form id="solar-config-form" class="config-form">
+          <div class="field-full">
+            <label for="cfg-region">City / Solar Region</label>
+            <select id="cfg-region"></select>
+          </div>
+          <div class="field">
+            <label for="cfg-kw">Solar Array (kW DC)</label>
+            <input id="cfg-kw" type="number" min="1" max="30" step="0.5" value="8">
+          </div>
+          <div class="field">
+            <label for="cfg-bat">Battery Storage (kWh)</label>
+            <input id="cfg-bat" type="number" min="0" max="50" step="0.5" value="13.5">
+          </div>
+          <div class="field">
+            <label for="cfg-azimuth">Roof Azimuth</label>
+            <select id="cfg-azimuth">
+              <option value="S">South (S)</option>
+              <option value="N">North (N)</option>
+              <option value="E">East (E)</option>
+              <option value="W">West (W)</option>
+              <option value="FLAT">Flat Roof</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfg-tilt">Roof Tilt (deg)</label>
+            <input id="cfg-tilt" type="number" min="0" max="60" step="1" value="25">
+          </div>
+          <div class="field">
+            <label for="cfg-shading">Shading Loss (%)</label>
+            <input id="cfg-shading" type="number" min="0" max="45" step="1" value="6">
+          </div>
+          <div class="field">
+            <label for="cfg-usage">Annual Usage (kWh/yr)</label>
+            <input id="cfg-usage" type="number" min="1000" max="60000" step="200" value="9600">
+          </div>
+          <div class="field">
+            <label for="cfg-retail">Retail Rate ($/kWh)</label>
+            <input id="cfg-retail" type="number" min="0.03" max="1.5" step="0.01" value="0.42">
+          </div>
+          <div class="field">
+            <label for="cfg-export">Export Credit ($/kWh)</label>
+            <input id="cfg-export" type="number" min="0" max="1.0" step="0.005" value="0.08">
+          </div>
+          <div class="field">
+            <label for="cfg-quote">Installer Gross Quote ($)</label>
+            <input id="cfg-quote" type="number" min="500" max="250000" step="250" value="38500">
+          </div>
+          <div class="field">
+            <label for="cfg-incentive">Verified Incentive ($)</label>
+            <input id="cfg-incentive" type="number" min="0" max="250000" step="50" value="2025">
+          </div>
+          <div class="field">
+            <label for="cfg-claimed-kwh">Installer Claimed kWh/yr</label>
+            <input id="cfg-claimed-kwh" type="number" min="100" max="100000" step="100" value="15500">
+          </div>
+          <div class="field">
+            <label for="cfg-claimed-payback">Installer Claimed Payback (yr)</label>
+            <input id="cfg-claimed-payback" type="number" min="0.5" max="40" step="0.1" value="5.2">
+          </div>
+        </form>
+        <p id="config-error" class="error-text" role="alert"></p>
+
+        <div class="vault-box">
+          <h3>Browser-Local Private Vault (Never Sent to Models or Peers)</h3>
+          <p class="muted small-note">Protected by deny-by-default <code>sly_data</code> rules; kept in tab memory only.</p>
+          <div class="vault-grid">
+            <div class="field">
+              <label for="vault-alias">Homeowner Private Note / Alias</label>
+              <input id="vault-alias" type="text" maxlength="60" placeholder="Stays strictly in this tab">
+            </div>
+            <div class="field">
+              <label for="vault-apr">Max Loan APR Cap (%)</label>
+              <input id="vault-apr" type="number" min="0" max="25" step="0.1" placeholder="e.g., 5.5">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="right-stack">
+        <article class="card">
+          <h2>2. Monthly Solar Generation vs. Household Load</h2>
+          <svg id="chart-monthly" class="chart-svg" viewBox="0 0 560 230" role="img" aria-label="Monthly solar generation versus household electricity load"></svg>
+        </article>
+
+        <article class="card">
+          <h2>3. 25-Year Cumulative Cashflow: Physics vs. Installer Claim</h2>
+          <svg id="chart-cashflow" class="chart-svg" viewBox="0 0 560 230" role="img" aria-label="25-year cumulative solar cashflow comparing physics model to installer claim"></svg>
+        </article>
+      </div>
+    </section>
+
+    <section class="audit-grid">
+      <article class="card">
+        <h2>4. Deterministic Anti-Hype Audit Flags</h2>
+        <ul id="flags-list" class="flags-list"></ul>
+        <h3>Questions to Send Back to Your Installer</h3>
+        <ol id="pushback-list" class="pushback-list"></ol>
+      </article>
+
+      <article class="card">
+        <h2>5. Seal an Anti-Hype Solar RFP Dossier</h2>
+        <p class="muted small-note">
+          Locks the current audited numbers, regional fair ceiling, and installer pushback questions with a tamper-evident digest. When triggered by the AI assistant, the browser always requires your explicit confirmation first.
+        </p>
+        <form id="dossier-seal-form" class="inline-form">
+          <input id="dossier-title" type="text" minlength="3" maxlength="80" placeholder="Dossier title (e.g., South Roof Quote Check)" required>
+          <button type="submit" class="btn-primary">Seal RFP Dossier</button>
+        </form>
+        <p id="dossier-error" class="error-text" role="alert"></p>
+        <ul id="dossiers-list" class="dossiers-list"></ul>
+      </article>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask HelioDesk</h2>
+      <p>Audit solar and battery quotes against regional physics, update the workbench charts, ask TariffLedger on another origin for verified 2026 tariffs and statutory incentives, or seal an Anti-Hype RFP Dossier.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>HelioDesk — Open Agentic Web MVP Profile 0.3 · Public Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> · Network: <a href="./heliodesk_solar.network.json">heliodesk_solar.network.json</a></p>
+  </footer>
+</body>
+</html>
