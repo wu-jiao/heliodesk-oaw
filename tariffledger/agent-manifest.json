@@ -1,0 +1,81 @@
+{
+  "brand": "TariffLedger Assistant",
+  "networks": [
+    {
+      "name": "tariff_ledger",
+      "front_man": "tariff_ledger_clerk",
+      "hocon": "./tariff_ledger.network.json",
+      "description": "Verify source-cited 2026 residential solar tariffs, export credits, and statutory incentives across 12 global regions.",
+      "tags": [
+        "agentified-website",
+        "solar-tariffs",
+        "energy-policy"
+      ],
+      "sample_queries": [
+        "What are the residential retail rate, export tariff, and solar incentives in California (us-ca)?",
+        "Estimate incentives and fair installed price range for an 8 kW solar and 13.5 kWh battery system quoted at $32,000 in Germany (de-by).",
+        "Switch the page to Australia (au-syd) and seal a tariff citation labeled Sydney Roof Check.",
+        "Can you file my residential tax credit form with the IRS or enroll me in a utility rate plan?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Independent public tariff verification peer; serves read-only lookups to any caller via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tariff_ledger",
+    "front_man": "tariff_ledger_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tariff_ledger",
+        "front_man": "tariff_ledger_clerk",
+        "aliases": [
+          "tariff_ledger",
+          "tariff_ledger_clerk"
+        ],
+        "url": "tariff_ledger"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_tariff_catalog",
+      "lookup_region_tariff",
+      "estimate_incentives",
+      "select_region",
+      "seal_tariff_citation"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TariffLedger — Open Solar Tariff &amp; Incentive Verification Peer</title>
+  <meta name="description" content="Independent Open Agentic Web peer verifying 2026 residential utility tariffs, export credits, and statutory solar incentives across 12 global regions.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/tariff-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">TL</span>
+        <div>
+          <h1>TariffLedger</h1>
+          <p class="subtitle">Open Solar Tariff, Export Rate &amp; Statutory Incentive Peer</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span id="version-badge" class="pill">Registry v2026.12</span>
+        <a id="heliodesk-link" class="pill link-pill" href="http://127.0.0.1:8080/">Open HelioDesk Evaluator →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div>
+        <h2>Source-Cited Solar Tariff &amp; Rebate Registry (No AI Key Needed)</h2>
+        <p id="tariff-scope-note">
+          Independent Open Agentic Web peer publishing verifiable 2026 residential retail rates, time-of-use spreads, solar export credits, fair installed $/W benchmarks, and statutory incentives across 12 global regions. Any agentic website can call its read-only action bridge across origins.
+        </p>
+      </div>
+      <div class="peer-badges">
+        <span class="badge">MVP Profile 0.3</span>
+        <span class="badge">3 Shared Read Actions</span>
+        <span class="badge">callerOrigins: ["*"]</span>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <div class="card-head">
+          <h2>1. Region Tariff &amp; Rule Inspector</h2>
+          <div class="region-picker">
+            <label class="inline-label" for="region-select">Region</label>
+            <select id="region-select"></select>
+          </div>
+        </div>
+
+        <h3 id="detail-region-name" class="region-title">California</h3>
+        <p id="detail-program" class="program-name"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label">Avg Retail Import</span>
+            <strong id="detail-retail">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Peak / Off-Peak TOU</span>
+            <strong><span id="detail-peak">—</span> / <span id="detail-offpeak">—</span></strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Solar Export Credit</span>
+            <strong id="detail-export">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Fair Installed Benchmark</span>
+            <strong id="detail-benchmark">—</strong>
+          </div>
+        </div>
+
+        <blockquote id="detail-quote" class="policy-quote"></blockquote>
+
+        <div class="source-row">
+          <span>Official source: <a id="detail-source-link" href="https://www.cpuc.ca.gov/" target="_blank" rel="noopener noreferrer">—</a></span>
+          <span class="digest-pill">Digest: <code id="detail-digest">—</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. Deterministic Incentive &amp; Net Cost Estimator</h2>
+        <p class="muted">Runs 100% locally in your browser with zero external tracking.</p>
+        <form id="incentive-form" class="stack-form">
+          <div class="form-row">
+            <label for="est-region">Region</label>
+            <select id="est-region"></select>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-row">
+              <label for="est-kw">Solar Size (kW DC)</label>
+              <input id="est-kw" type="number" min="1" max="50" step="0.5" value="8" required>
+            </div>
+            <div class="form-row">
+              <label for="est-bat">Battery (kWh)</label>
+              <input id="est-bat" type="number" min="0" max="60" step="0.5" value="13.5" required>
+            </div>
+            <div class="form-row">
+              <label for="est-quote">Gross Quote (USD)</label>
+              <input id="est-quote" type="number" min="500" max="250000" step="100" value="32000" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Calculate Statutory Incentives</button>
+        </form>
+        <div id="est-output" class="result-box" role="status">
+          Enter a quote and click Calculate to verify statutory rebates, VAT relief, and regional fair price range.
+        </div>
+
+        <hr class="divider">
+
+        <h3>Seal a Tariff Citation</h3>
+        <form id="seal-form" class="inline-form">
+          <input id="seal-label" type="text" minlength="2" maxlength="80" placeholder="Project label (e.g., Oak Street Quote Audit)" required>
+          <button type="submit" class="btn-secondary">Seal Citation</button>
+        </form>
+        <p id="seal-error" class="error-text" role="alert"></p>
+        <ul id="sealed-citations-list" class="citation-list"></ul>
+      </article>
+    </section>
+
+    <section class="card table-card">
+      <h2>3. Global Residential Solar Rate-Card Matrix (Click Any Row to Inspect)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Statutory Program</th>
+              <th>Retail ($/kWh)</th>
+              <th>Export ($/kWh)</th>
+              <th>Fair $/W</th>
+              <th>Policy Digest</th>
+            </tr>
+          </thead>
+          <tbody id="tariff-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask TariffLedger</h2>
+      <p>Verify 2026 residential tariffs, net-metering rules, and statutory solar incentives across 12 regions, estimate net system costs, or seal a regulatory citation.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>TariffLedger — Open Agentic Web MVP Profile 0.3 Peer · Public Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> · Network: <a href="./tariff_ledger.network.json">tariff_ledger.network.json</a></p>
+  </footer>
+</body>
+</html>

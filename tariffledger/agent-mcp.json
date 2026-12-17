@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "tariff_ledger",
+  "front_man": "tariff_ledger_clerk",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}
